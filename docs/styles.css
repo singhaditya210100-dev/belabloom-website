@@ -275,6 +275,8 @@ footer{background:var(--off-white);}
 .faq summary::after{content:'+';position:absolute;right:0.25rem;top:1.05rem;font-size:1.5rem;font-weight:400;color:var(--text-light);}
 .faq details[open] summary::after{content:'\2212';}
 .faq details p{padding:0 0 1.4rem;font-size:1.02rem;color:var(--text-mid);line-height:1.6;max-width:760px;}
+.faq details p a{color:#0066CC;}
+.faq details p a:hover{text-decoration:underline;text-underline-offset:3px;}
 .locality-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:2rem;}
 .locality{padding:1.8rem;border-radius:var(--radius);background:var(--off-white);scroll-margin-top:calc(var(--nav-total) + 1rem);}
 .content-section.alt .locality{background:var(--white);}
@@ -313,6 +315,39 @@ footer{background:var(--off-white);}
 .proj-grid img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;}
 .proj-grid a:hover img{transform:scale(1.04);}
 @media(max-width:900px){.proj-grid{grid-template-columns:1fr 1fr;}.proj-list{gap:3.5rem;}}
+
+/* LANDING PAGES (the pest control pages that ads point to): the enquiry form sits beside the heading */
+.lp-hero{padding-top:3.4rem;padding-bottom:4rem;}
+.lp-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,0.85fr);gap:4rem;align-items:start;}
+.lp-hero h1{font-size:clamp(2.1rem,4.3vw,3.7rem);line-height:1.04;}
+.lp-lead{font-size:clamp(1.05rem,1.5vw,1.28rem);color:var(--text-mid);line-height:1.5;letter-spacing:-0.01em;margin-top:1.3rem;max-width:640px;}
+.lp-ticks{list-style:none;display:grid;gap:0.65rem;margin-top:1.6rem;max-width:640px;}
+.lp-ticks li{position:relative;padding-left:1.9rem;font-size:1rem;color:var(--text);line-height:1.45;}
+.lp-ticks li::before{content:'';position:absolute;left:0;top:0.2em;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/62% no-repeat;}
+.lp-actions{display:flex;flex-wrap:wrap;gap:0.7rem;margin-top:1.9rem;}
+.btn-pill.line{background:var(--white);color:var(--text);border-color:var(--border-mid);}
+.btn-pill.line:hover{background:var(--white);border-color:var(--text);}
+.lp-hours{font-size:0.88rem;color:var(--text-light);margin-top:0.95rem;}
+.lp-form{background:var(--off-white);border-radius:var(--radius);padding:2rem 1.9rem;scroll-margin-top:calc(var(--nav-total) + 1rem);}
+.lp-form h2{font-size:1.5rem;font-weight:700;letter-spacing:-0.035em;line-height:1.15;color:var(--text);}
+.lp-form-sub{font-size:0.95rem;color:var(--text-mid);line-height:1.5;margin:0.45rem 0 1.3rem;}
+.lp-form .form-select-group{margin-bottom:0.9rem;}
+.lp-form .form-row{row-gap:0;}
+.lp-form .form-select-group textarea{min-height:88px;}
+.lp-form .form-select-group select{padding-right:2.6rem;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386868B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 0.9rem center/1.1rem no-repeat;}
+.lp-form .btn-submit{width:100%;justify-content:center;margin-top:0.35rem;}
+.lp-form .btn-submit:disabled{opacity:0.6;cursor:default;transform:none;}
+.lp-form-note{font-size:0.8rem;color:var(--text-light);line-height:1.5;margin-top:0.95rem;}
+.lp-done{display:none;}
+.lp-done.show{display:block;}
+.lp-done h2{margin-bottom:0.6rem;}
+.lp-done p{font-size:1rem;color:var(--text-mid);line-height:1.55;margin-bottom:1.2rem;}
+.lp-done .btn-pill{margin:0 0.5rem 0.5rem 0;}
+.svc-point .text-link{margin-top:1rem;font-size:0.95rem;}
+.section-title.lp-h2{font-size:clamp(1.6rem,2.8vw,2.3rem);}
+.lp-text{font-size:1rem;color:var(--text-mid);line-height:1.6;margin-top:1.4rem;max-width:560px;}
+.lp-more{margin-top:1.6rem;}
+.lp-text+.ind-tags{margin-top:0.8rem;}
 
 /* RESPONSIVE */
 @media(max-width:1100px){.nav-sec-link{display:none;}}
@@ -360,4 +395,12 @@ footer{background:var(--off-white);}
   .process-steps{grid-template-columns:1fr;}
   .content-section{padding:3.5rem var(--pad);}
   .contact-left,.contact-right{padding:2.2rem 1.5rem;}
+}
+@media(max-width:900px){
+  .lp-hero{padding-top:2.2rem;padding-bottom:2.8rem;}
+  .lp-hero-grid{grid-template-columns:1fr;gap:2.2rem;}
+}
+@media(max-width:640px){
+  .lp-form{padding:1.6rem 1.25rem;}
+  .lp-actions .btn-pill{flex:1 1 auto;justify-content:center;}
 }
