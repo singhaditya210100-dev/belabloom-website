@@ -5,7 +5,7 @@
   <link rel="canonical" href="https://www.belabloom.com/industries"/>
   <title>Facility Management for BFSI, IT &amp; Healthcare | Belabloom</title>
   <meta name="description" content="Sector-specific workspace setup, facility management and compliance for NBFCs, insurers, wealth managers, IT firms, data centres, healthcare and more."/>
-  <link rel="stylesheet" href="styles.css?v=16"/>
+  <link rel="stylesheet" href="styles.css?v=17"/>
   <style>
     .ind-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-left:1px solid var(--border);}
     .ind-card{border-right:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;cursor:pointer;transition:background 0.15s;display:flex;flex-direction:column;}
@@ -66,9 +66,9 @@
     <div>
       <p class="page-hero-desc">With deep expertise across <span class="hl">twelve major sectors</span>, we provide industry-specific infrastructure expertise, local execution, and tailored service contracts.</p>
       <div class="keyword-search">
-        <label>Keywords</label>
+        <label for="indSearch">Keywords</label>
         <input type="text" id="indSearch" placeholder="Search by sector or service" oninput="filterIndustries(this.value)"/>
-        <span style="color:var(--text-light);font-size:0.8rem;cursor:pointer;" onclick="document.getElementById('indSearch').value='';filterIndustries('')">✕</span>
+        <button type="button" class="keyword-clear" id="indSearchClear" aria-label="Clear search" hidden onclick="var i=document.getElementById('indSearch');i.value='';filterIndustries('');i.focus()">✕</button>
       </div>
     </div>
   </div>
@@ -79,10 +79,11 @@
 </div>
 
 <div style="padding:0 6%;border-bottom:1px solid var(--border);">
+  <p class="no-results" id="indEmpty" role="status" hidden>No industry matches &ldquo;<b></b>&rdquo;. <a href="contact">Tell us about your sector</a> and we&rsquo;ll say how we can help.</p>
   <div class="ind-grid" id="indGrid">
-    <div class="ind-card" id="nbfc" data-tags="nbfc financial services banking diversified" onclick="location.href='industries/nbfc'">
+    <a href="industries/nbfc" class="ind-card" id="nbfc" data-tags="nbfc financial services banking diversified">
       <div class="ind-card-img">
-        <img loading="lazy" decoding="async" src="img/doc-img-09.webp" alt="Diversified NBFC" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+        <img loading="lazy" decoding="async" src="img/spaces/branch-reception.webp" alt="Reception desk at a newly opened branch office" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;"/>
       </div>
       <div class="ind-card-body">
         <div class="ind-card-title">Diversified NBFC</div>
@@ -92,10 +93,10 @@
         <div class="ind-card-tags"><span class="ind-card-tag">BFSI</span><span class="ind-card-tag">Compliance</span></div>
         <span class="ind-arrow">→</span>
       </div>
-    </div>
-    <div class="ind-card" id="wealth" data-tags="wealth management investment advisory financial" onclick="location.href='industries/wealth-management'">
+    </a>
+    <a href="industries/wealth-management" class="ind-card" id="wealth" data-tags="wealth management investment advisory financial">
       <div class="ind-card-img">
-        <img loading="lazy" decoding="async" src="img/doc-img-09.webp" alt="Wealth Management" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+        <img loading="lazy" decoding="async" src="img/spaces/wealth-entrance.webp" alt="Entrance of a wealth-management branch office" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%;"/>
       </div>
       <div class="ind-card-body">
         <div class="ind-card-title">Wealth Management</div>
@@ -105,10 +106,10 @@
         <div class="ind-card-tags"><span class="ind-card-tag">Premium FM</span><span class="ind-card-tag">Advisory</span></div>
         <span class="ind-arrow">→</span>
       </div>
-    </div>
-    <div class="ind-card" id="brokerage" data-tags="brokerage risk management insurance consulting" onclick="location.href='industries/brokerage'">
+    </a>
+    <a href="industries/brokerage" class="ind-card" id="brokerage" data-tags="brokerage risk management insurance consulting">
       <div class="ind-card-img">
-        <img loading="lazy" decoding="async" src="img/doc-img-09.webp" alt="Brokerage &amp; Risk Management" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+        <img loading="lazy" decoding="async" src="img/spaces/branch-workstations.webp" alt="Workstations in a newly opened financial-services branch" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%;"/>
       </div>
       <div class="ind-card-body">
         <div class="ind-card-title">Brokerage &amp; Risk Management</div>
@@ -118,8 +119,8 @@
         <div class="ind-card-tags"><span class="ind-card-tag">Security</span><span class="ind-card-tag">Audit</span></div>
         <span class="ind-arrow">→</span>
       </div>
-    </div>
-    <div class="ind-card" id="insurance" data-tags="general insurance irdai compliance branch" onclick="location.href='industries/general-insurance'">
+    </a>
+    <a href="industries/general-insurance" class="ind-card" id="insurance" data-tags="general insurance irdai compliance branch">
       <div class="ind-card-img">
         <img loading="lazy" decoding="async" src="img/doc-img-10.webp" alt="General Insurance" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
       </div>
@@ -131,10 +132,10 @@
         <div class="ind-card-tags"><span class="ind-card-tag">Compliance</span><span class="ind-card-tag">FM</span></div>
         <span class="ind-arrow">→</span>
       </div>
-    </div>
-    <div class="ind-card" id="it" data-tags="it information technology enabled services software" onclick="location.href='industries/it-services'">
+    </a>
+    <a href="industries/it-services" class="ind-card" id="it" data-tags="it information technology enabled services software">
       <div class="ind-card-img">
-        <img loading="lazy" decoding="async" src="img/doc-img-08.webp" alt="IT &amp; IT-Enabled Services" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
+        <img loading="lazy" decoding="async" src="img/spaces/open-office-mural.webp" alt="Open-plan office floor with a wall mural" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;"/>
       </div>
       <div class="ind-card-body">
         <div class="ind-card-title">IT &amp; IT-Enabled Services</div>
@@ -144,8 +145,8 @@
         <div class="ind-card-tags"><span class="ind-card-tag">Scalable FM</span><span class="ind-card-tag">MEP</span></div>
         <span class="ind-arrow">→</span>
       </div>
-    </div>
-    <div class="ind-card" id="datacenter" data-tags="data center cloud infrastructure colocation tier" onclick="location.href='industries/data-center'">
+    </a>
+    <a href="industries/data-center" class="ind-card" id="datacenter" data-tags="data center cloud infrastructure colocation tier">
       <div class="ind-card-img">
         <img loading="lazy" decoding="async" src="img/doc-img-08.webp" alt="Data Center &amp; Cloud" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
       </div>
@@ -157,8 +158,8 @@
         <div class="ind-card-tags"><span class="ind-card-tag">24/7 FM</span><span class="ind-card-tag">Fire Safety</span></div>
         <span class="ind-arrow">→</span>
       </div>
-    </div>
-    <div class="ind-card" id="mining" data-tags="mining minerals processing industrial remote site" onclick="location.href='industries/mining'">
+    </a>
+    <a href="industries/mining" class="ind-card" id="mining" data-tags="mining minerals processing industrial remote site">
       <div class="ind-card-img">
         <img loading="lazy" decoding="async" src="img/doc-img-00.jpg" alt="Mining &amp; Minerals Processing" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
       </div>
@@ -170,8 +171,8 @@
         <div class="ind-card-tags"><span class="ind-card-tag">Industrial</span><span class="ind-card-tag">Safety</span></div>
         <span class="ind-arrow">→</span>
       </div>
-    </div>
-    <div class="ind-card" id="healthcare" data-tags="healthcare hospital clinic medical nabh" onclick="location.href='industries/healthcare'">
+    </a>
+    <a href="industries/healthcare" class="ind-card" id="healthcare" data-tags="healthcare hospital clinic medical nabh">
       <div class="ind-card-img">
         <img loading="lazy" decoding="async" src="img/doc-img-03.jpg" alt="Healthcare" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
       </div>
@@ -183,8 +184,8 @@
         <div class="ind-card-tags"><span class="ind-card-tag">NABH-ready</span><span class="ind-card-tag">Hygiene</span></div>
         <span class="ind-arrow">→</span>
       </div>
-    </div>
-    <div class="ind-card" id="bizservices" data-tags="business services cash management logistics support" onclick="location.href='industries/business-services'">
+    </a>
+    <a href="industries/business-services" class="ind-card" id="bizservices" data-tags="business services cash management logistics support">
       <div class="ind-card-img">
         <img loading="lazy" decoding="async" src="img/doc-img-02.webp" alt="Business Services" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
       </div>
@@ -196,8 +197,8 @@
         <div class="ind-card-tags"><span class="ind-card-tag">Multi-site</span><span class="ind-card-tag">FM</span></div>
         <span class="ind-arrow">→</span>
       </div>
-    </div>
-    <div class="ind-card" id="housing" data-tags="housing finance nhb mortgage branch retail" onclick="location.href='industries/housing-finance'">
+    </a>
+    <a href="industries/housing-finance" class="ind-card" id="housing" data-tags="housing finance nhb mortgage branch retail">
       <div class="ind-card-img">
         <img loading="lazy" decoding="async" src="img/doc-img-14.jpg" alt="Housing Finance" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
       </div>
@@ -209,8 +210,8 @@
         <div class="ind-card-tags"><span class="ind-card-tag">Branch FM</span><span class="ind-card-tag">Setup</span></div>
         <span class="ind-arrow">→</span>
       </div>
-    </div>
-    <div class="ind-card" id="stockbroking" data-tags="stock broking trading sebi exchange floor" onclick="location.href='industries/stock-broking'">
+    </a>
+    <a href="industries/stock-broking" class="ind-card" id="stockbroking" data-tags="stock broking trading sebi exchange floor">
       <div class="ind-card-img">
         <img loading="lazy" decoding="async" src="img/doc-img-09.webp" alt="Stock Broking" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
       </div>
@@ -222,8 +223,8 @@
         <div class="ind-card-tags"><span class="ind-card-tag">SEBI</span><span class="ind-card-tag">Zero Downtime</span></div>
         <span class="ind-arrow">→</span>
       </div>
-    </div>
-    <div class="ind-card" id="infra" data-tags="infrastructure services construction project management" onclick="location.href='industries/mining'">
+    </a>
+    <a href="industries/mining" class="ind-card" id="infra" data-tags="infrastructure services construction project management">
       <div class="ind-card-img">
         <img loading="lazy" decoding="async" src="img/doc-img-01.webp" alt="Infrastructure Services" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"/>
       </div>
@@ -235,7 +236,7 @@
         <div class="ind-card-tags"><span class="ind-card-tag">Projects</span><span class="ind-card-tag">FM</span></div>
         <span class="ind-arrow">→</span>
       </div>
-    </div>
+    </a>
   </div>
 </div>
 
@@ -262,7 +263,7 @@
   .bb-wrap1:hover .bb-track1 { animation-duration: 81s; }
 </style>
 <section style="padding:6rem 6%;background:#F5F5F7;overflow:hidden;">
-  <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:center;">
+  <div class="clients-split">
     <div>
       <div class="section-eyebrow">Our clients</div>
       <h2 class="section-title" style="margin-bottom:1.2rem;">Trusted by <span class="hl">India's leading</span> organisations</h2>
@@ -331,5 +332,9 @@ function filterIndustries(q){
   const t=q.toLowerCase();let c=0;
   cards.forEach(card=>{const show=!t||(card.dataset.tags+' '+card.innerText).toLowerCase().includes(t);card.style.display=show?'':'none';if(show)c++;});
   document.getElementById('indCount').textContent=c+' Industr'+(c!==1?'ies':'y');
+  document.getElementById('indSearchClear').hidden=!q;
+  var e=document.getElementById('indEmpty');e.hidden=c>0;if(!c)e.querySelector('b').textContent=q;
 }
+// Coming back to this page, the browser may restore the typed text: apply it again.
+window.addEventListener('pageshow',function(){filterIndustries(document.getElementById('indSearch').value);});
 </script>

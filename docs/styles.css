@@ -8,9 +8,11 @@ img{display:block;width:100%;}
 h1,h2,h3{text-wrap:balance;}
 
 /* Reveal on scroll (classes are added by site.js, so content stays visible without JavaScript) */
-.reveal{opacity:0;filter:blur(10px);transform:translateY(18px);transition:opacity 0.8s ease,filter 0.8s ease,transform 0.8s ease;}
+.reveal{opacity:0;filter:blur(10px);transform:translateY(18px);}
+/* The transition is set on .reveal.in as well so it outranks a block's own transition (cards, service rows) while it fades in. */
+.reveal,.reveal.in{transition:opacity 0.8s ease,filter 0.8s ease,transform 0.8s ease;}
 .reveal.in{opacity:1;filter:none;transform:none;}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;filter:none;transform:none;transition:none;}html{scroll-behavior:auto;}}
+@media(prefers-reduced-motion:reduce){.reveal,.reveal.in{opacity:1;filter:none;transform:none;transition:none;}html{scroll-behavior:auto;}}
 
 /* PILL BUTTONS */
 .btn-pill{display:inline-flex;align-items:center;gap:0.55rem;padding:0.8rem 1.4rem;border-radius:999px;background:var(--white);color:var(--text);font-size:0.92rem;font-weight:500;line-height:1;border:1px solid transparent;transition:transform 0.2s,background 0.2s,color 0.2s,border-color 0.2s;white-space:nowrap;}
@@ -28,13 +30,16 @@ h1,h2,h3{text-wrap:balance;}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);height:100%;gap:1.5rem;}
 .nav-logo{display:flex;align-items:center;flex-shrink:0;}
 .nav-logo img{height:38px !important;width:auto !important;}
-.nav-primary{display:flex;list-style:none;height:100%;flex:1;justify-content:center;overflow-x:auto;scrollbar-width:none;}
+.nav-primary{display:flex;list-style:none;height:100%;flex:1;overflow-x:auto;scrollbar-width:none;}
+/* Centred with auto margins: unlike justify-content:center, the first item is never pushed off the left edge when space runs short. */
+.nav-primary li:first-child{margin-left:auto;}
+.nav-primary li:last-child{margin-right:auto;}
 .nav-primary::-webkit-scrollbar{display:none;}
 .nav-primary li a{display:flex;align-items:center;height:100%;padding:0 0.85rem;font-size:0.85rem;font-weight:500;color:rgba(255,255,255,0.78);transition:color 0.15s;white-space:nowrap;}
 .nav-primary li a:hover,.nav-primary li a.active{color:#fff;}
 .nav-actions{display:flex;align-items:center;gap:0.5rem;flex-shrink:0;}
 .nav-sec-link{font-size:0.82rem;font-weight:500;color:rgba(255,255,255,0.78);padding:0 0.5rem;transition:color 0.15s;white-space:nowrap;}
-.nav-sec-link:hover{color:#fff;}
+.nav-sec-link:hover,.nav-sec-link.active{color:#fff;}
 .nav-call{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.85rem;font-weight:500;color:#fff;padding:0 0.6rem;white-space:nowrap;}
 .nav-call svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .btn-contact{display:inline-flex;align-items:center;gap:0.45rem;padding:0.55rem 1.1rem;border-radius:999px;background:var(--white);color:var(--text);font-size:0.85rem;font-weight:500;line-height:1;transition:background 0.15s;white-space:nowrap;}
@@ -353,7 +358,6 @@ footer{background:var(--off-white);}
 @media(max-width:1100px){.nav-sec-link{display:none;}}
 @media(max-width:1024px){.cards-grid{grid-template-columns:repeat(2,1fr);}.service-row{grid-template-columns:50px 1fr auto;}.service-tags{display:none;}.pest-links{grid-template-columns:repeat(3,1fr);}.zone-grid{grid-template-columns:repeat(2,1fr);}.process-steps{grid-template-columns:1fr 1fr;}}
 @media(max-width:900px){
-  .nav-primary{justify-content:flex-start;}
   .nav-call span{display:none;}
   .trio{grid-template-columns:1fr;}
   .trio-card{aspect-ratio:auto;min-height:420px;}
@@ -404,3 +408,71 @@ footer{background:var(--off-white);}
   .lp-form{padding:1.6rem 1.25rem;}
   .lp-actions .btn-pill{flex:1 1 auto;justify-content:center;}
 }
+/* ── UI test fixes (Dec 2026) ── */
+/* Whole-card links keep the card's own text colours */
+a.card-item,a.ind-card,a.service-row,a.job-row{color:inherit;}
+/* Sections reached by a #link stop below the fixed nav instead of under it */
+.service-row,.ind-card,#values{scroll-margin-top:calc(var(--nav-total) + 2.5rem);}
+/* Visible keyboard focus */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #0071E3;outline-offset:3px;}
+a.ind-card:focus-visible,a.service-row:focus-visible,a.job-row:focus-visible{outline-offset:-3px;}
+.site-nav a:focus-visible,.hero a:focus-visible,.cta-bleed a:focus-visible,.band a:focus-visible{outline-color:#fff;}
+.keyword-search{transition:border-color 0.15s,box-shadow 0.15s;}
+.keyword-search:focus-within{border-color:var(--text);box-shadow:0 0 0 3px rgba(0,0,0,0.06);}
+/* Search boxes: clear button and "nothing found" message */
+.keyword-clear{border:none;background:none;font:inherit;font-size:0.8rem;line-height:1;color:var(--text-light);cursor:pointer;padding:0.45rem 0.6rem;margin:-0.45rem -0.6rem;border-radius:999px;transition:color 0.15s,background 0.15s;}
+.keyword-clear:hover{color:var(--text);background:var(--off-white);}
+.keyword-clear[hidden],.no-results[hidden]{display:none;}
+.no-results{padding:2.5rem 0;font-size:1.02rem;color:var(--text-mid);line-height:1.6;}
+.no-results a{color:#0066CC;}
+.no-results a:hover{text-decoration:underline;text-underline-offset:3px;}
+/* Two-column blocks that stack on small screens (these used to be fixed inline and stayed side by side on phones) */
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+.clients-split{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:center;}
+.clients-split>*{min-width:0;}
+.clients-split img{min-width:0;}
+.ind-cta a{transition:transform 0.15s,box-shadow 0.15s;}
+.ind-cta a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,0.14);}
+/* The three home cards keep a 460px minimum height; with the fixed 3:4 shape that forced them wider than their columns below ~1090px */
+@media(max-width:1100px){.trio-card{aspect-ratio:auto;}}
+@media(max-width:900px){
+  .cols-2{grid-template-columns:1fr;gap:2rem;}
+  .clients-split{grid-template-columns:1fr;gap:3.25rem;}
+}
+/* Breadcrumb links get a taller touch area without moving anything */
+.page-breadcrumb a{padding:0.6rem 0.2rem;margin:-0.6rem -0.2rem;}
+/* Hover feedback that was missing (hover audit) */
+.nav-logo,.nav-call,.text-link{transition:opacity 0.15s;}
+.nav-logo:hover,.nav-call:hover,.text-link:hover{opacity:0.72;}
+.text-link{min-height:24px;}
+.faq summary{transition:color 0.15s;}
+.faq summary:hover,.faq summary:hover::after{color:var(--green-light);}
+.footer-bottom a:hover{text-decoration:underline;text-underline-offset:3px;}
+/* The floating WhatsApp / call buttons sit bottom-right; keep the footer's last row clear of them at the end of the page */
+.footer-bottom{padding-bottom:5.5rem;}
+@media(max-width:900px){.footer-bottom{padding-bottom:1.75rem;padding-right:64px;}}
+/* Menu bar on narrower screens: tighter spacing on laptops, then a menu button (added by site.js, which also sets .has-toggle) */
+.nav-toggle,.nav-extra{display:none;}
+.nav-toggle:focus-visible{outline-color:#fff;}
+@media(max-width:1360px){.nav-primary li a{padding:0 0.6rem;}}
+@media(max-width:1280px){.nav-sec-link{display:none;}}
+@media(max-width:1200px){.nav-call span{display:none;}.nav-primary li a{padding:0 0.5rem;}}
+@media(max-width:1120px){
+  .has-toggle .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;margin-right:-10px;padding:0;border:none;background:none;cursor:pointer;flex-shrink:0;}
+  .nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform 0.2s ease,opacity 0.2s ease;}
+  .open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .open .nav-toggle span:nth-child(2){opacity:0;}
+  .open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .has-toggle .nav-inner{justify-content:flex-start;}
+  .has-toggle .nav-actions{margin-left:auto;}
+  .has-toggle .nav-primary{display:none;position:absolute;top:100%;left:0;right:0;height:auto;max-height:calc(100vh - var(--nav-total));max-height:calc(100dvh - var(--nav-total));overflow-y:auto;flex-direction:column;padding:0.4rem var(--pad) 1.2rem;background:#0B0B0C;box-shadow:0 18px 30px rgba(0,0,0,0.25);}
+  .has-toggle.open .nav-primary{display:flex;}
+  .has-toggle .nav-primary li,.has-toggle .nav-primary li:first-child,.has-toggle .nav-primary li:last-child{margin:0;}
+  .has-toggle .nav-extra{display:block;}
+  .has-toggle .nav-primary li a{height:auto;padding:0.95rem 0;font-size:1.05rem;border-bottom:1px solid rgba(255,255,255,0.12);}
+  .has-toggle .nav-primary li:last-child a{border-bottom:none;}
+  .site-nav.open,.site-nav.open.at-top{background:#0B0B0C;}
+}
+@media(max-width:360px){.has-toggle .nav-call{display:none;}}
+/* Tables in articles stay inside a narrow phone screen */
+@media(max-width:480px){.prose table{font-size:0.86rem;}.prose th,.prose td{padding-right:0.55rem;overflow-wrap:anywhere;}}
